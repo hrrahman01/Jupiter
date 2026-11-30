@@ -1,0 +1,149 @@
+
+/* Main navigation pages share the brand and use layouts suited to their content. */
+.aboutHero .container, .careersHero .container { isolation: isolate; }
+.aboutHero { background: #eef3f9; color: var(--navy); }
+.aboutHero .pageTrail [aria-current], .contactHero .pageTrail [aria-current] { color: var(--gold-ink); }
+.aboutHero p,.contactHero p { color: var(--muted); }
+.aboutHero::after,.contactHero::after { opacity: .35; }
+.aboutHero { --glow: #d7e6f6; --accent: #ffe0a980; }
+.aboutValues .featureCard { border-top: .25rem solid #c38a30; }
+
+.servicesHero { --glow: #3c6593; --accent: #c08b4240; }
+.servicesHero .container { border-inline-start: .24rem solid var(--gold); padding-inline-start: clamp(1rem,3vw,2.4rem); }
+.servicesDirectory .row > * { width: 100%; }
+.servicesDirectory .featureCard {
+  display: grid;
+  grid-template-columns: auto minmax(0,1fr);
+  align-content: start;
+  gap: .45rem 1rem;
+}
+.servicesDirectory .featureCard > :not(.featureIcon,.cardNumber) { grid-column: 2; }
+.servicesDirectory .featureIcon { grid-column: 1; grid-row: 1 / span 3; margin: 0; }
+.servicesDirectory .featureCard h3 { margin: 0; }
+.servicesDirectory .textLink { justify-self: start; }
+.servicesEngagement .featureCard { border-radius: .4rem; border-inline-start: .25rem solid #c58d34; }
+
+.industriesHero { background: #102740; --glow: #1d5672; --accent: #b4803568; }
+.industriesHero::after {
+  background: repeating-linear-gradient(130deg,transparent 0 55px,#ffce6a38 56px 57px);
+}
+.industriesGrid .featureCard { min-height: 12rem; }
+.industriesGrid .row > :nth-child(3n+1) .featureCard {
+  color: #fff;
+  background: linear-gradient(125deg,#102644,#204f68);
+  border-color: #204263;
+}
+.industriesGrid .row > :nth-child(3n+1) .featureCard p { color: #e1eaf3; }
+.industriesGrid .row > :nth-child(3n+2) .featureCard { background: #fff4dc; border-color: #ead4a5; }
+
+.approachHero { --glow: #1f557c; --accent: #a96a3e88; }
+.approachHero .container { text-align: center; }
+.approachHero .pageTrail ol { justify-content: center; }
+.approachHero :is(h1,p) { margin-inline: auto; }
+.approachTimeline .row {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  margin-inline: 0;
+  gap: 1rem;
+}
+.approachTimeline .row::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 1rem;
+  width: 2px;
+  background: linear-gradient(var(--gold),#956c3d55);
+}
+.approachTimeline .row > * { width: 100%; margin: 0; padding-inline: 2.5rem 0; }
+.approachTimeline .featureCard { position: relative; overflow: visible; }
+.approachTimeline .cardNumber {
+  display: grid;
+  place-items: center;
+  inset: 1rem auto auto -2.5rem;
+  width: 2.1rem;
+  height: 2.1rem;
+  border-radius: 50%;
+  background: var(--navy);
+  color: var(--gold);
+  font: 800 .84rem/1 Manrope, sans-serif;
+  border: 1px solid #ab8140;
+}
+.approachTimeline .featureIcon { margin-bottom: .8rem; }
+
+.insightsHero {
+  background: #f5efe3;
+  color: #172d48;
+  --glow: #efce9170;
+  --accent: #c3d9f2a0;
+}
+.insightsHero::after { opacity: .28; }
+.insightsHero p { color: #4a5360; }
+.insightsHero .pageTrail [aria-current] { color: var(--gold-ink); }
+.insightsHero h1,.insightsJournal :is(h2,h3) { font-family: Georgia, serif; font-weight: 500; letter-spacing: -.04em; }
+.insightsJournal .featureCard { border: 0; border-top: 3px solid #9e7138; border-radius: 0; background: transparent; box-shadow: none; padding-inline: .3rem; }
+.insightsJournal .row > :first-child .featureCard {
+  padding-inline: clamp(1rem,4vw,2.6rem);
+  border-radius: 0 1.2rem 1.2rem 1.2rem;
+  background: #f4e9d2;
+}
+.insightsJournal .featureCard:hover { transform: none; }
+.insightsJournal .featureIcon { background: transparent; width: auto; height: auto; }
+
+.careersHero {
+  background: linear-gradient(90deg,#071931f5,#071931b0 60%,#07193154), url('../images/collaboration-web.jpg') center 42% / cover;
+  min-height: clamp(24rem,50vw,33rem);
+  display: grid;
+  align-items: center;
+}
+.careersHero::before { opacity: .35; }
+.careersHero .pageTrail { margin-bottom: 2rem; }
+.careersCulture .featureCard { border: 0; border-bottom: 4px solid #bf914a; }
+.careersCulture .featureIcon { border-radius: 50%; background: #e3ebf6; color: #224365; }
+.careersInterest > .container {
+  padding: clamp(1.5rem,5vw,3rem);
+  width: min(calc(100% - 1.5rem), 71rem);
+  border: 1px solid #e5c487;
+  border-radius: 1.4rem;
+  background: linear-gradient(120deg,#fff8eb,#f5e6c6);
+}
+
+.contactHero {
+  background: #f1f5fa;
+  color: var(--navy);
+  --glow: #bfd8ee99;
+  --accent: #f5cd9059;
+  padding-block: clamp(2.6rem,5vw,4.5rem);
+}
+.contactHero h1 { font-size: clamp(2.5rem,5.75vw,4.9rem); max-width: 24ch; }
+.contactEnquiry { background: #f9efdd; }
+.contactEnquiry form { border-top: .28rem solid #a9762d; padding: clamp(1.15rem,3.5vw,2.5rem); }
+.contactEnquiry form .goldButton { width: 100%; }
+
+@media (min-width:768px) {
+  .servicesDirectory .row > * { width: 50%; }
+  .industriesGrid .row > * { width: 50%; }
+  .industriesGrid .row > :nth-child(4n+1), .industriesGrid .row > :nth-child(4n+4) { width: 58.333%; }
+  .industriesGrid .row > :nth-child(4n+2), .industriesGrid .row > :nth-child(4n+3) { width: 41.667%; }
+  .industriesGrid .row > :nth-child(n+5) { width: 50%; }
+  .approachTimeline .row { max-width: 61rem; margin-inline: auto; }
+  .approachTimeline .row > * { padding-inline-start: 3.8rem; }
+  .approachTimeline .cardNumber { left: -3.8rem; }
+  .approachTimeline .featureCard {
+    display: grid;
+    grid-template-columns: auto minmax(0, .7fr) minmax(0, 1.4fr);
+    align-items: center;
+    gap: 1rem;
+  }
+  .approachTimeline .featureIcon,.approachTimeline .featureCard h3 { margin: 0; }
+  .insightsJournal .row > * { width: 50%; }
+  .insightsJournal .row > :first-child { width: 100%; }
+  .insightsJournal .row > :first-child h3 { font-size: clamp(1.8rem,4vw,3rem); }
+  .insightsJournal .row > :first-child p { max-width: 68ch; }
+  .contactEnquiry form .goldButton { width: auto; }
+}
+@media (max-width:575.98px) {
+  .servicesHero .container { width: calc(100% - 1.5rem); }
+  .servicesDirectory .featureCard { gap: .5rem .75rem; }
+  .servicesDirectory .featureIcon { width: 2.5rem; height: 2.5rem; }
+}
+
