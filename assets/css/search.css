@@ -1,0 +1,101 @@
+/* ==========================================================
+   search.css — Google-style site search page
+   ========================================================== */
+
+.searchHero {
+	min-height: 62vh;
+	display: flex;
+	align-items: center;
+	padding: 70px 0 50px;
+	background:
+		radial-gradient(circle at 12% 0%, rgba(197, 165, 114, 0.16), transparent 40%), #f7f5ef;
+	text-align: center;
+	transition:
+		min-height 0.4s ease,
+		padding 0.4s ease;
+}
+.searchHero .container {
+	max-width: 760px;
+}
+
+.searchLogo {
+	width: min(260px, 60%);
+	height: auto;
+	margin: 0 auto 28px;
+	display: block;
+	transition:
+		width 0.4s ease,
+		margin 0.4s ease;
+}
+
+/* ---- Search box ---- */
+.searchBox {
+	position: relative;
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding: 6px 20px;
+	background: #fff;
+	border: 1px solid #dfe1e5;
+	border-radius: 999px;
+	box-shadow: 0 2px 8px rgba(8, 28, 44, 0.06);
+	transition:
+		box-shadow 0.2s ease,
+		border-color 0.2s ease;
+}
+.searchBox:hover {
+	box-shadow: 0 2px 10px rgba(8, 28, 44, 0.14);
+}
+.searchBox:focus-within {
+	outline: 2px solid #163b55;
+	outline-offset: 2px;
+	box-shadow: 0 4px 18px rgba(8, 28, 44, 0.16);
+}
+.searchIcon {
+	color: #7a8794;
+}
+.searchBox input {
+	flex: 1;
+	min-width: 0;
+	padding: 12px 0;
+	font-size: 1.05rem;
+	color: #081c2c;
+	background: transparent;
+	border: 0;
+	outline: 0;
+}
+.searchBox input::-webkit-search-cancel-button {
+	display: none;
+}
+.searchClear {
+	border: 0;
+	background: transparent;
+	color: #5b6772;
+	width: 32px;
+	height: 32px;
+	border-radius: 50%;
+	cursor: pointer;
+}
+.searchClear:hover {
+	background: #e5e9ed;
+}
+
+.searchActions {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 14px;
+	margin-top: 26px;
+}
+@media (max-width: 575.98px) {
+	.searchActions .goldButton {
+		flex: 1 1 100%;
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.searchHero,
+	.searchLogo,
+	.searchBox {
+		transition: none;
+	}
+}

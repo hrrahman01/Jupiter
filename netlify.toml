@@ -1,0 +1,6 @@
+[build]
+  command = "node scripts/build.mjs"
+  publish = "dist"
+
+[build.processing.html]
+  pretty_urls = false

@@ -1,3 +1,21 @@
+window.Tawk_API = window.Tawk_API || {};
+window.Tawk_API.customStyle = {
+	visibility: {
+		desktop: { position: 'bl', xOffset: 16, yOffset: 16 },
+		mobile: { position: 'bl', xOffset: 16, yOffset: 16 },
+	},
+};
+
+(function loadTawkChat() {
+	window.Tawk_LoadStart = new Date();
+
+	const script = document.createElement('script');
+	script.async = true;
+	script.src = 'https://embed.tawk.to/6b0d2fe07a11e467e28ed880/1k8lo61lo';
+	script.crossOrigin = 'anonymous';
+	document.head.append(script);
+})();
+
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 function dismissPageLoader() {
@@ -40,7 +58,6 @@ document.addEventListener('click', event => {
 
 const hero = document.querySelector('.heroSwiper');
 if (hero && window.Swiper) {
-	const pauseButton = hero.querySelector('.heroPause');
 	const header = document.querySelector('header');
 	if (header) {
 		const syncHeroHeight = () => {
@@ -114,41 +131,15 @@ if (hero && window.Swiper) {
 			pageUpDown: false,
 		},
 
-		pagination: {
-			el: '.swiper-pagination',
-			clickable: true,
-		},
-
-		navigation: {
-			nextEl: '.swiper-button-next',
-			prevEl: '.swiper-button-prev',
-		},
-
 		on: {
 			init: updateActiveSlide,
 			slideChange: updateActiveSlide,
 		},
 	});
 
-	function updateRotationControl() {
-		pauseButton.textContent = slider.autoplay.running ? 'Pause' : 'Play';
-		pauseButton.setAttribute(
-			'aria-label',
-			slider.autoplay.running ? 'Pause slide rotation' : 'Play slide rotation'
-		);
-	}
-
 	if (!reducedMotion) {
-		pauseButton.hidden = false;
-		updateRotationControl();
-		pauseButton.addEventListener('click', () => {
-			if (slider.autoplay.running) slider.autoplay.stop();
-			else slider.autoplay.start();
-			updateRotationControl();
-		});
 		hero.querySelector('.swiper-wrapper').addEventListener('focusin', () => {
 			slider.autoplay.stop();
-			updateRotationControl();
 		});
 	}
 }
@@ -164,17 +155,38 @@ if (marquee) {
 	});
 }
 
+const floatingActions = document.createElement('div');
+floatingActions.className = 'floatingActions';
+floatingActions.insertAdjacentHTML(
+	'beforeend',
+	`<button class="wa-trigger" type="button" popovertarget="wa-popup" aria-haspopup="dialog">
+		<i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+		WhatsApp Call
+	</button>
+	<div class="wa-popup" id="wa-popup" popover="auto" role="dialog" aria-labelledby="wa-title" aria-describedby="wa-instructions">
+		<div class="wa-heading">
+			<h2 class="wa-title" id="wa-title">WhatsApp Call</h2>
+			<button class="wa-close" type="button" popovertarget="wa-popup" popovertargetaction="hide" aria-label="Close WhatsApp popup">×</button>
+		</div>
+		<p class="wa-instructions" id="wa-instructions">After WhatsApp opens, tap the call icon at the top of the chat to start your call.</p>
+		<a class="wa-open" href="https://wa.me/919814352955?text=Hello%2C%20I%20want%20to%20talk%20on%20a%20WhatsApp%20call." target="_blank" rel="noopener noreferrer" autofocus>Open WhatsApp</a>
+	</div>`
+);
+
+const whatsappPopup = floatingActions.querySelector('.wa-popup');
+document.body.append(floatingActions, whatsappPopup);
+
 const topButton = document.querySelector('#backTop');
 if (topButton) {
-	window.addEventListener(
-		'scroll',
-		() => {
-			topButton.classList.toggle('visible', scrollY > 450);
-		},
-		{ passive: true }
-	);
+	floatingActions.append(topButton);
 	topButton.addEventListener('click', () => {
 		window.scrollTo({ top: 0, behavior: reducedMotion ? 'instant' : 'smooth' });
+	});
+}
+
+if (!('showPopover' in HTMLElement.prototype)) {
+	floatingActions.querySelector('.wa-trigger').addEventListener('click', () => {
+		window.location.href = whatsappPopup.querySelector('.wa-open').href;
 	});
 }
 
@@ -203,3 +215,181 @@ document.querySelector('#enquiry')?.addEventListener('submit', event => {
 	document.querySelector('#formStatus').textContent =
 		'Enquiry prepared as a text file. No information has been sent.';
 });
+
+/* site-search.js — Google-style search bar at the top of every page.
+   Live results under the box; Enter opens search.html?q=... ; last row searches Google. */
+(function () {
+	'use strict';
+	var DATA = window.JUPITER_SEARCH_INDEX || [];
+	var form = document.querySelector('.topSearchForm');
+	if (!form || !DATA.length) return;
+
+	var input = form.querySelector('input');
+	var list = form.querySelector('.topSearchList');
+	var rows = [],
+		active = -1;
+
+	var norm = function (s) {
+		return (s || '')
+			.toLowerCase()
+			.replace(/&/g, ' and ')
+			.replace(/[^a-z0-9\s]/g, ' ')
+			.replace(/\s+/g, ' ')
+			.trim();
+	};
+	var STOP = ['the', 'a', 'an', 'of', 'and', 'for', 'to', 'in', 'on', 'at', 'is', 'with'];
+
+	function find(q) {
+		var toks = norm(q)
+			.split(' ')
+			.filter(function (w) {
+				return w && STOP.indexOf(w) === -1;
+			});
+		if (!toks.length) return [];
+		return DATA.map(function (it) {
+			var t = norm(it.t),
+				k = norm(it.k),
+				d = norm(it.d),
+				total = 0;
+			for (var i = 0; i < toks.length; i++) {
+				var w = toks[i],
+					h = 0;
+				if (t.indexOf(w) === 0) h += 8;
+				else if (t.indexOf(w) > -1) h += 5;
+				if (k.indexOf(w) > -1) h += 3;
+				if (d.indexOf(w) > -1) h += 1;
+				if (!h) return { it: it, s: 0 };
+				total += h;
+			}
+			return { it: it, s: total };
+		})
+			.filter(function (r) {
+				return r.s > 0;
+			})
+			.sort(function (a, b) {
+				return b.s - a.s;
+			})
+			.slice(0, 5)
+			.map(function (r) {
+				return r.it;
+			});
+	}
+
+	function closeList() {
+		list.hidden = true;
+		list.textContent = '';
+		rows = [];
+		active = -1;
+		form.classList.remove('open');
+		input.setAttribute('aria-expanded', 'false');
+	}
+
+	function row(href, iconCls, title, sub, external) {
+		var li = document.createElement('li');
+		li.setAttribute('role', 'option');
+		var a = document.createElement('a');
+		a.href = href;
+		if (external) {
+			a.target = '_blank';
+			a.rel = 'noopener';
+		}
+		var i = document.createElement('i');
+		i.className = iconCls;
+		i.setAttribute('aria-hidden', 'true');
+		var box = document.createElement('span');
+		var b = document.createElement('strong');
+		b.textContent = title;
+		box.appendChild(b);
+		if (sub) {
+			var s = document.createElement('small');
+			s.textContent = sub;
+			box.appendChild(s);
+		}
+		a.appendChild(i);
+		a.appendChild(box);
+		li.appendChild(a);
+		list.appendChild(li);
+		rows.push(li);
+	}
+
+	function paint() {
+		var q = input.value.trim();
+		if (!q) return closeList();
+		list.textContent = '';
+		rows = [];
+		active = -1;
+		find(q).forEach(function (it) {
+			row(it.u, 'fa-solid fa-magnifying-glass', it.t, it.type, false);
+		});
+		row(
+			'search.html?q=' + encodeURIComponent(q),
+			'fa-solid fa-list',
+			'See all results for “' + q + '”',
+			'',
+			false
+		);
+		row(
+			'https://www.google.com/search?q=' + encodeURIComponent('Jupiter Consultancy ' + q),
+			'fa-brands fa-google',
+			'Search the web on Google',
+			'',
+			true
+		);
+		list.hidden = false;
+		form.classList.add('open');
+		input.setAttribute('aria-expanded', 'true');
+	}
+
+	function setActive(n) {
+		rows.forEach(function (li) {
+			li.classList.remove('active');
+			li.removeAttribute('aria-selected');
+		});
+		active = n;
+		if (n > -1) {
+			rows[n].classList.add('active');
+			rows[n].setAttribute('aria-selected', 'true');
+		}
+	}
+
+	input.addEventListener('input', paint);
+	input.addEventListener('focus', function () {
+		if (input.value.trim()) paint();
+	});
+
+	input.addEventListener('keydown', function (e) {
+		if (list.hidden) return;
+		if (e.key === 'ArrowDown') {
+			e.preventDefault();
+			setActive((active + 1) % rows.length);
+		} else if (e.key === 'ArrowUp') {
+			e.preventDefault();
+			setActive((active - 1 + rows.length) % rows.length);
+		} else if (e.key === 'Enter' && active > -1) {
+			e.preventDefault();
+			rows[active].querySelector('a').click();
+		} else if (e.key === 'Escape') {
+			closeList();
+		}
+	});
+
+	form.addEventListener('submit', function (e) {
+		if (!input.value.trim()) {
+			e.preventDefault();
+			input.focus();
+		}
+	});
+
+	document.addEventListener('click', function (e) {
+		if (!form.contains(e.target)) closeList();
+	});
+
+	/* "/" focuses the search bar */
+	document.addEventListener('keydown', function (e) {
+		var tag = (document.activeElement && document.activeElement.tagName) || '';
+		if (e.key === '/' && !/INPUT|TEXTAREA|SELECT/.test(tag)) {
+			e.preventDefault();
+			input.focus();
+		}
+	});
+})();

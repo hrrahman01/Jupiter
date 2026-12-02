@@ -3,10 +3,15 @@
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width,initial-scale=1" />
-		<title>Home | Jupiter Consultancy</title>
+		<meta name="format-detection" content="telephone=no" />
+		<meta
+			name="google-site-verification"
+			content="-gwX2DxFmB9DfYktklvK-SJsj5Mq1INarZkCCyxNg98"
+		/>
+		<title>Business &amp; Management Consulting in Noida | Jupiter Consultancy</title>
 		<meta
 			name="description"
-			content="Jupiter Consultancy — strategic thinking and meaningful transformation."
+			content="Jupiter Consultancy is a Noida-based business and management consultancy offering strategy, operations, financial planning, market research and digital advisory."
 		/>
 		<link
 			rel="stylesheet"
@@ -19,6 +24,8 @@
 		/>
 		<link rel="stylesheet" href="assets/css/aos.css" />
 		<link rel="stylesheet" href="assets/css/style.css" />
+		<link rel="stylesheet" href="assets/css/events.css" />
+		<link rel="stylesheet" href="assets/css/site-search.css" />
 		<link
 			rel="shortcut icon"
 			href="./assets/images/jupiter-consultancy-logo.png"
@@ -34,29 +41,48 @@
 			<div class="pageLoaderMark">
 				<img
 					src="assets/images/jupiter-consultancy-logo.png"
-					width="1685"
-					height="934"
+					width="1254"
+					height="1254"
 					alt=""
 				/><span></span>
 			</div>
 		</div>
+		<a class="skipLink" href="#mainContent">Skip to content</a>
 		<header>
-			<div class="topBar">
-				<div class="container d-flex justify-content-between">
-					<span>Strategic thinking. Meaningful transformation.</span
-					><a href="contact.html">Business enquiries</a>
+			<div class="topSearch">
+				<div class="container">
+					<form
+						class="topSearchForm"
+						role="search"
+						action="https://www.google.com/search"
+						method="get"
+						autocomplete="off"
+					>
+						<i
+							class="fa-solid fa-magnifying-glass topSearchIcon"
+							aria-hidden="true"
+						></i>
+						<input
+							type="search"
+							name="q"
+							placeholder="Search on Google"
+							aria-label="Search on Google"
+							spellcheck="false"
+						/>
+						<button type="submit" class="topSearchBtn">Search</button>
+					</form>
 				</div>
 			</div>
+
 			<nav class="navbar navbar-expand-xl">
 				<div class="container">
 					<a class="brand" href="index.html"
 						><img
 							src="assets/images/jupiter-consultancy-logo.png"
-							width="1685"
-							height="934"
-							alt="Jupiter Consultancy home"
-					/></a>
-					<button
+							width="1254"
+							height="1254"
+							alt="Jupiter Consultancy home" /></a
+					><button
 						type="button"
 						aria-controls="nav"
 						aria-expanded="false"
@@ -75,6 +101,7 @@
 							><a class="nav-link" href="industries.html">Industries</a
 							><a class="nav-link" href="approach.html">Our Approach</a
 							><a class="nav-link" href="insights.html">Insights</a
+							><a class="nav-link" href="events.html">Events</a
 							><a class="nav-link" href="careers.html">Careers</a
 							><a class="nav-link" href="contact.html">Contact</a>
 						</div>
@@ -83,13 +110,15 @@
 				</div>
 			</nav>
 		</header>
-		<main>
+		<main id="mainContent" tabindex="-1">
 			<section class="swiper heroSwiper" aria-label="Consulting highlights">
 				<div class="swiper-wrapper">
 					<div class="swiper-slide heroSlide">
 						<img
 							class="heroPhoto"
 							src="assets/images/office-web.jpg"
+							width="1920"
+							height="1266"
 							alt=""
 							fetchpriority="high"
 						/>
@@ -102,11 +131,12 @@
 								>BUSINESS STRATEGY</span
 							>
 							<h1 data-aos="zoom-in-up" data-aos-duration="700" data-aos-delay="100">
-								Empowering businesses. <span>Shaping tomorrow.</span>
+								Business consulting <span>in Noida</span>
 							</h1>
 							<p data-aos="fade-up" data-aos-duration="650" data-aos-delay="200">
-								Navigate complexity, identify opportunities and build resilient
-								foundations through thoughtful strategy and practical solutions.
+								Jupiter Consultancy helps leadership teams plan for growth, improve
+								operations and make informed decisions about markets, finance and
+								technology.
 							</p>
 							<div
 								class="heroActions"
@@ -120,7 +150,13 @@
 						</div>
 					</div>
 					<div class="swiper-slide heroSlide">
-						<img class="heroPhoto" src="assets/images/leadership-web.jpg" alt="" />
+						<img
+							class="heroPhoto"
+							src="assets/images/leadership-web.jpg"
+							width="1920"
+							height="1280"
+							alt=""
+						/>
 						<div class="container heroContent">
 							<span
 								class="eyebrow"
@@ -153,7 +189,13 @@
 						</div>
 					</div>
 					<div class="swiper-slide heroSlide">
-						<img class="heroPhoto" src="assets/images/collaboration-web.jpg" alt="" />
+						<img
+							class="heroPhoto"
+							src="assets/images/collaboration-web.jpg"
+							width="1920"
+							height="1080"
+							alt=""
+						/>
 						<div class="container heroContent">
 							<span
 								class="eyebrow"
@@ -190,24 +232,12 @@
 						</div>
 					</div>
 				</div>
-				<div class="container heroControls">
-					<div class="swiper-pagination"></div>
-					<div class="heroArrows">
-						<button class="heroPause" type="button" hidden>Pause</button>
-						<button
-							class="swiper-button-prev"
-							type="button"
-							aria-label="Previous slide"
-						></button>
-						<button
-							class="swiper-button-next"
-							type="button"
-							aria-label="Next slide"
-						></button>
-					</div>
-				</div>
 			</section>
-			<section class="sectionPad homeMarquee" aria-labelledby="homeMarqueeTitle">
+			<section
+				class="sectionPad homeMarquee"
+				aria-labelledby="homeMarqueeTitle"
+				id="explore-our-capabilities"
+			>
 				<div class="container homeMarqueeHeader">
 					<h2 id="homeMarqueeTitle">Explore our capabilities</h2>
 					<div class="homeMarqueeActions">
@@ -236,7 +266,7 @@
 					</div>
 				</div>
 			</section>
-			<section class="sectionPad">
+			<section class="sectionPad" id="comprehensive-solutions-for-complex-challenges">
 				<div class="container position-relative">
 					<span
 						data-aos="fade-down"
@@ -406,7 +436,7 @@
 					</div>
 				</div>
 			</section>
-			<section class="sectionPad darkSection">
+			<section class="sectionPad darkSection" id="a-partner-who-understands-your-ambitions">
 				<div class="container position-relative">
 					<span
 						data-aos="slide-down"
@@ -485,7 +515,7 @@
 					</div>
 				</div>
 			</section>
-			<section class="sectionPad">
+			<section class="sectionPad" id="understanding-industries-delivering-relevant-solutions">
 				<div class="container position-relative">
 					<span
 						data-aos="zoom-in"
@@ -620,7 +650,7 @@
 					</div>
 				</div>
 			</section>
-			<section class="sectionPad darkSection">
+			<section class="sectionPad darkSection" id="from-insight-to-action">
 				<div class="container position-relative">
 					<span
 						data-aos="fade-down"
@@ -740,7 +770,7 @@
 					</div>
 				</div>
 			</section>
-			<section class="sectionPad">
+			<section class="sectionPad" id="ideas-for-a-changing-business-world">
 				<div class="container position-relative">
 					<span
 						data-aos="slide-down"
@@ -828,7 +858,7 @@
 					</div>
 				</div>
 			</section>
-			<section class="sectionPad">
+			<section class="sectionPad" id="clarity-before-we-begin">
 				<div class="container position-relative">
 					<span
 						data-aos="zoom-in"
@@ -912,7 +942,10 @@
 					</div>
 				</div>
 			</section>
-			<section class="sectionPad darkSection">
+			<section
+				class="sectionPad darkSection"
+				id="great-partnerships-begin-with-a-conversation"
+			>
 				<div class="container position-relative">
 					<span
 						data-aos="fade-down"
@@ -943,6 +976,33 @@
 					>
 				</div>
 			</section>
+			<section class="eventStrip">
+				<div class="container">
+					<div
+						data-aos="fade-up"
+						data-aos-duration="700"
+						data-aos-delay="0"
+						class="eventStripInner"
+					>
+						<div class="eventStripIcon" aria-hidden="true">
+							<i class="fa-solid fa-calendar-days"></i>
+						</div>
+						<div class="eventStripText">
+							<span class="eyebrow">EVENTS</span>
+							<h2 class="eventStripTitle">
+								Roundtables, workshops and leadership briefings.
+							</h2>
+							<p>Join our proposed events or host one for your team in Noida.</p>
+						</div>
+						<div class="eventStripActions">
+							<a class="goldButton" href="events.html">Explore events</a>
+							<a class="textLink" href="contact.html?service=events#enquiry"
+								>Host an event</a
+							>
+						</div>
+					</div>
+				</div>
+			</section>
 		</main>
 		<footer>
 			<div class="container">
@@ -956,8 +1016,8 @@
 						<a class="brand" href="index.html"
 							><img
 								src="assets/images/jupiter-consultancy-logo.png"
-								width="1685"
-								height="934"
+								width="1254"
+								height="1254"
 								alt="Jupiter Consultancy home"
 						/></a>
 						<p>
@@ -975,7 +1035,8 @@
 						<a href="index.html">Home</a><a href="about.html">About Us</a
 						><a href="services.html">Services</a><a href="industries.html">Industries</a
 						><a href="approach.html">Our Approach</a><a href="insights.html">Insights</a
-						><a href="careers.html">Careers</a><a href="contact.html">Contact</a>
+						><a href="events.html">Events</a><a href="careers.html">Careers</a
+						><a href="contact.html">Contact</a>
 					</div>
 					<div
 						data-aos="fade-up-left"
@@ -986,6 +1047,10 @@
 						<h3>Start a conversation</h3>
 						<p>Share your business objectives and explore the possibilities.</p>
 						<a href="contact.html">Contact Jupiter</a>
+						<address class="footerAddress">
+							<i class="fa-solid fa-location-dot" aria-hidden="true"></i> Office No.
+							608, 6th Floor, iThum Tower,<br />Sector 62, Noida, Uttar Pradesh, India
+						</address>
 					</div>
 				</div>
 				<hr />
@@ -997,5 +1062,6 @@
 		<script src="assets/js/swiper-bundle.min.js"></script>
 		<script src="assets/js/aos.js"></script>
 		<script src="assets/js/main.js"></script>
+		<script src="assets/js/site-search.js"></script>
 	</body>
 </html>

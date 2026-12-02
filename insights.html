@@ -3,10 +3,11 @@
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width,initial-scale=1" />
-		<title>Insights | Jupiter Consultancy</title>
+		<meta name="format-detection" content="telephone=no">
+		<title>Business Strategy &amp; Management Insights | Jupiter Consultancy</title>
 		<meta
 			name="description"
-			content="Jupiter Consultancy — strategic thinking and meaningful transformation."
+			content="Read practical perspectives on sustainable business growth, digital readiness and leading organisational change from Jupiter Consultancy."
 		/>
 		<link
 			rel="stylesheet"
@@ -19,6 +20,8 @@
 		<link rel="stylesheet" href="assets/css/aos.css" />
 		<link rel="stylesheet" href="assets/css/style.css" />
 		<link rel="stylesheet" href="assets/css/pages.css" />
+		<link rel="stylesheet" href="assets/css/events.css" />
+		<link rel="stylesheet" href="assets/css/site-search.css" />
 		<link
 			rel="shortcut icon"
 			href="./assets/images/jupiter-consultancy-logo.png"
@@ -33,13 +36,38 @@
 			<div class="pageLoaderMark">
 				<img
 					src="assets/images/jupiter-consultancy-logo.png"
-					width="1685"
-					height="934"
+					width="1254"
+					height="1254"
 					alt=""
 				/><span></span>
 			</div>
 		</div>
+		<a class="skipLink" href="#mainContent">Skip to content</a>
 		<header>
+			<div class="topSearch">
+				<div class="container">
+					<form
+						class="topSearchForm"
+						role="search"
+						action="https://www.google.com/search"
+						method="get"
+						autocomplete="off"
+					>
+						<i
+							class="fa-solid fa-magnifying-glass topSearchIcon"
+							aria-hidden="true"
+						></i>
+						<input
+							type="search"
+							name="q"
+							placeholder="Search on Google"
+							aria-label="Search on Google"
+							spellcheck="false"
+						/>
+						<button type="submit" class="topSearchBtn">Search</button>
+					</form>
+				</div>
+			</div>
 			<div class="topBar">
 				<div class="container d-flex justify-content-between">
 					<span>Strategic thinking. Meaningful transformation.</span
@@ -51,8 +79,8 @@
 					<a class="brand" href="index.html"
 						><img
 							src="assets/images/jupiter-consultancy-logo.png"
-							width="1685"
-							height="934"
+							width="1254"
+							height="1254"
 							alt="Jupiter Consultancy home" /></a
 					><button
 						type="button"
@@ -68,12 +96,13 @@
 					<div class="collapse navbar-collapse" id="nav">
 						<div class="navbar-nav mx-auto">
 							<a class="nav-link" href="index.html">Home</a
-							><a class="nav-link" href="about.html">About Us</a
+							><a class="nav-link" href="about.html"
+								>About Us</a
 							><a class="nav-link" href="services.html">Services</a
 							><a class="nav-link" href="industries.html">Industries</a
 							><a class="nav-link" href="approach.html">Our Approach</a
-							><a class="nav-link active" aria-current="page" href="insights.html"
-								>Insights</a
+							><a class="nav-link active" aria-current="page" href="insights.html">Insights</a
+							><a class="nav-link" href="events.html">Events</a
 							><a class="nav-link" href="careers.html">Careers</a
 							><a class="nav-link" href="contact.html">Contact</a>
 						</div>
@@ -82,7 +111,7 @@
 				</div>
 			</nav>
 		</header>
-		<main>
+		<main id="mainContent" tabindex="-1">
 			<section class="innerHero insightsHero">
 				<div class="container position-relative">
 					<nav
@@ -106,7 +135,7 @@
 					</p>
 				</div>
 			</section>
-			<section class="sectionPad insightsJournal">
+			<section class="sectionPad insightsJournal" id="explore-our-latest-perspectives">
 				<div class="container position-relative">
 					<span
 						data-aos="slide-down"
@@ -139,7 +168,7 @@
 							>
 								<span class="cardNumber">01</span
 								><i class="fa-solid fa-compass featureIcon"></i>
-								<h3>Building a strategy for sustainable growth</h3>
+								<h3 id="building-a-strategy-for-sustainable-growth">Building a strategy for sustainable growth</h3>
 								<p>
 									A strong strategy starts with understanding where your business
 									stands today. Evaluate customer needs, competitive advantages
@@ -148,6 +177,7 @@
 									ownership and review progress regularly. Sustainable growth
 									depends on disciplined execution as much as ambitious ideas.
 								</p>
+								<a class="textLink" href="service-1.html">Business strategy and growth consulting</a>
 							</article>
 						</div>
 						<div class="col-md-6 col-lg-4">
@@ -161,7 +191,7 @@
 							>
 								<span class="cardNumber">02</span
 								><i class="fa-solid fa-microchip featureIcon"></i>
-								<h3>Preparing for a digital future</h3>
+								<h3 id="preparing-for-a-digital-future">Preparing for a digital future</h3>
 								<p>
 									Digital transformation begins with a business problem, not a
 									technology purchase. Map existing workflows, identify friction
@@ -169,6 +199,7 @@
 									manageable initiatives, involve the people who will use the
 									systems and measure outcomes before expanding investment.
 								</p>
+								<a class="textLink" href="service-5.html">Digital transformation consulting</a>
 							</article>
 						</div>
 						<div class="col-md-6 col-lg-4">
@@ -182,7 +213,7 @@
 							>
 								<span class="cardNumber">03</span
 								><i class="fa-solid fa-people-group featureIcon"></i>
-								<h3>Leadership through organisational change</h3>
+								<h3 id="leadership-through-organisational-change">Leadership through organisational change</h3>
 								<p>
 									Successful change requires clear communication, visible
 									leadership and a shared understanding of why change matters.
@@ -190,12 +221,13 @@
 									provide teams with the resources they need. Regular reviews help
 									leaders adapt their approach as new information emerges.
 								</p>
+								<a class="textLink" href="service-6.html">Organisation design and change consulting</a>
 							</article>
 						</div>
 					</div>
 				</div>
 			</section>
-			<section class="sectionPad darkSection pageClosing">
+			<section class="sectionPad darkSection pageClosing" id="great-partnerships-begin-with-a-conversation">
 				<div class="container position-relative">
 					<span
 						data-aos="zoom-in"
@@ -226,6 +258,33 @@
 					></a>
 				</div>
 			</section>
+			<section class="eventStrip">
+				<div class="container">
+					<div
+						data-aos="fade-up"
+						data-aos-duration="700"
+						data-aos-delay="0"
+						class="eventStripInner"
+					>
+						<div class="eventStripIcon" aria-hidden="true">
+							<i class="fa-solid fa-calendar-days"></i>
+						</div>
+						<div class="eventStripText">
+							<span class="eyebrow">EVENTS</span>
+							<h2 class="eventStripTitle">
+								Roundtables, workshops and leadership briefings.
+							</h2>
+							<p>Join our proposed events or host one for your team in Noida.</p>
+						</div>
+						<div class="eventStripActions">
+							<a class="goldButton" href="events.html">Explore events</a>
+							<a class="textLink" href="contact.html?service=events#enquiry"
+								>Host an event</a
+							>
+						</div>
+					</div>
+				</div>
+			</section>
 		</main>
 		<footer>
 			<div class="container">
@@ -239,8 +298,8 @@
 						<a class="brand" href="index.html"
 							><img
 								src="assets/images/jupiter-consultancy-logo.png"
-								width="1685"
-								height="934"
+								width="1254"
+								height="1254"
 								alt="Jupiter Consultancy home"
 						/></a>
 						<p>
@@ -258,7 +317,8 @@
 						<a href="index.html">Home</a><a href="about.html">About Us</a
 						><a href="services.html">Services</a><a href="industries.html">Industries</a
 						><a href="approach.html">Our Approach</a><a href="insights.html">Insights</a
-						><a href="careers.html">Careers</a><a href="contact.html">Contact</a>
+						><a href="events.html">Events</a><a href="careers.html">Careers</a
+						><a href="contact.html">Contact</a>
 					</div>
 					<div
 						data-aos="fade-up-left"
@@ -269,6 +329,10 @@
 						<h3>Start a conversation</h3>
 						<p>Share your business objectives and explore the possibilities.</p>
 						<a href="contact.html">Contact Jupiter</a>
+						<address class="footerAddress">
+							<i class="fa-solid fa-location-dot" aria-hidden="true"></i> Office No. 608, 6th Floor,
+							iThum Tower,<br />Sector 62, Noida, Uttar Pradesh, India
+						</address>
 					</div>
 				</div>
 				<hr />
@@ -279,5 +343,6 @@
 		<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 		<script src="assets/js/aos.js"></script>
 		<script src="assets/js/main.js"></script>
+		<script src="assets/js/site-search.js"></script>
 	</body>
 </html>
